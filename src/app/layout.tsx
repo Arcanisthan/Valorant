@@ -26,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Header />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
+        <div className="flex flex-1 flex-col">{children}</div>
         <footer className="border-t border-neutral-800 py-6 text-center text-xs text-neutral-500">
           TierHub é um projeto de fãs, sem ligação com a Riot Games.
         </footer>

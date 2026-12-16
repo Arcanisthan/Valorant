@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { sectionPages } from "@/games/registry";
 import { availableGames, getGame, getSection } from "@/lib/games";
 
 export function generateStaticParams() {
@@ -25,14 +25,11 @@ export default async function SectionPage(props: PageProps<"/[game]/[section]">)
   const section = getSection(game, sectionSlug);
   if (!section) notFound();
 
+  const Custom = sectionPages[game.slug]?.[section.slug];
+  if (Custom) return <Custom />;
+
   return (
     <div className="space-y-6">
-      <nav className="text-sm text-neutral-500">
-        <Link href={`/${game.slug}`} className="hover:text-neutral-300">
-          {game.name}
-        </Link>{" "}
-        / {section.name}
-      </nav>
       <h1 className="text-3xl font-bold">{section.name}</h1>
       <p className="text-neutral-400">{section.description}</p>
       <div className="rounded-xl border border-dashed border-neutral-800 p-8 text-center text-neutral-500">

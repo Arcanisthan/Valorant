@@ -1,5 +1,6 @@
 // Registro dos jogos do site. Para adicionar um jogo novo, basta
-// incluir um item nesta lista: as abas, rotas e menus usam ela.
+// incluir um item nesta lista: a aba de jogos, a página inicial e
+// as rotas /<jogo>/<seção> usam ela.
 
 export type Section = {
   slug: string;
@@ -11,9 +12,9 @@ export type Game = {
   slug: string;
   name: string;
   tagline: string;
-  /** Cor de destaque do jogo (usada nas abas e títulos). */
+  /** Cor de destaque do jogo (abas, títulos, ícones). */
   accent: string;
-  /** false = aparece como "Em breve" e não tem páginas ainda. */
+  /** false = aparece como "Em breve" e ainda não tem páginas. */
   available: boolean;
   sections: Section[];
 };
@@ -47,6 +48,22 @@ export const games: Game[] = [
         description: "Times recomendados para cada mapa.",
       },
     ],
+  },
+  {
+    slug: "league-of-legends",
+    name: "League of Legends",
+    tagline: "Campeões por rota e builds.",
+    accent: "#c8aa6e",
+    available: false,
+    sections: [],
+  },
+  {
+    slug: "honkai-star-rail",
+    name: "Honkai: Star Rail",
+    tagline: "Personagens, times e relíquias.",
+    accent: "#5b8fb9",
+    available: false,
+    sections: [],
   },
 ];
 
